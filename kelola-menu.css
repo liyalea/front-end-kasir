@@ -6,20 +6,21 @@
 }
 
 body {
-    background: #edf0ff;
-    color: #111;
-}
-
-.container {
     display: flex;
     min-height: 100vh;
+    background: #edf0ff;
+    color: #111;
 }
 
 .sidebar {
     width: 277px;
     min-width: 277px;
-    background: #06204d;
+    height: 100vh;
+    background: #001d49;
     padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
     display: flex;
     flex-direction: column;
 }
@@ -27,326 +28,317 @@ body {
 .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     margin-bottom: 55px;
 }
 
 .logo-icon {
-    width: 50px;
+    width: 51px;
     height: 45px;
     background: white;
     border-radius: 10px;
-    display: grid;
-    place-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     font-size: 25px;
 }
 
 .logo h2 {
     color: white;
-    font-size: 20px;
+    font-size: 21px;
 }
 
 .logo h2 span {
-    color: #d18a91;
+    color: #d18b85;
 }
 
-.logo small {
+.logo p {
     color: white;
-    font-size: 11px;
+    font-size: 10px;
+    margin-top: 2px;
 }
 
-nav {
+.menu-sidebar {
     display: flex;
     flex-direction: column;
-    gap: 13px;
+    gap: 14px;
 }
 
-nav a {
+.menu-sidebar a {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 11px;
-    background: #edf0ff;
+    height: 37px;
+    padding: 0 12px;
     border-radius: 10px;
-    color: #666;
+    background: #edf0ff;
+    color: #777;
     text-decoration: none;
     font-size: 14px;
     font-weight: bold;
 }
 
-nav a.active,
-nav a:hover {
-    background: #bcd2ff;
+.menu-sidebar a span {
+    font-size: 20px;
+    width: 17px;
+    text-align: center;
+}
+
+.menu-sidebar a:hover,
+.menu-sidebar a.active {
+    background: #bfd4ff;
 }
 
 .admin {
     margin-top: auto;
-    padding: 9px 13px;
+    height: 60px;
     background: #edf0ff;
     border-radius: 10px;
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 14px;
+    padding: 8px 16px;
     font-size: 14px;
-    font-weight: bold;
 }
 
 .admin-icon {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: #b9d0ff;
+    background: #bfd4ff;
     color: white;
-    display: grid;
-    place-items: center;
-    font-size: 24px;
+    font-size: 28px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.main {
-    flex: 1;
-    min-width: 0;
-    padding: 17px 28px;
-}
-
-header {
-    margin-bottom: 28px;
+.content {
+    width: calc(100% - 277px);
+    margin-left: 277px;
+    padding: 25px 28px;
 }
 
 header h1 {
-    font-size: 29px;
-    margin-bottom: 4px;
+    font-size: 28px;
+    margin-bottom: 2px;
 }
 
 header p {
     font-size: 14px;
-    color: #555;
+    color: #333;
 }
 
-.statistics {
+.statistik {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
-    margin-bottom: 27px;
+    margin-top: 29px;
 }
 
 .stat-card {
-    background: #f5f5f5;
-    border: 1px solid #333;
+    background: #f4f4f4;
+    border: 1px solid #aaa;
     border-radius: 10px;
     padding: 10px 18px;
+    min-height: 73px;
 }
 
 .stat-card p {
-    color: #555;
     font-size: 14px;
+    color: #444;
 }
 
 .stat-card h2 {
-    font-size: 28px;
-    margin-top: 2px;
+    font-size: 27px;
+    margin-top: 1px;
 }
 
-.filter-bar {
+.filter-menu {
+    margin-top: 27px;
+    padding: 13px 23px;
+    background: #c1ceeb;
+    border-radius: 9px;
     display: flex;
     align-items: center;
     gap: 13px;
-    background: #c2cfee;
-    padding: 13px 20px;
-    border-radius: 10px;
-    margin-bottom: 25px;
 }
 
-.filter-bar input {
+.search-box {
     flex: 1;
-    min-width: 150px;
     height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #edf0ff;
     border: 1px solid #333;
     border-radius: 10px;
     padding: 0 13px;
-    font-size: 16px;
+}
+
+.search-box span {
+    font-size: 26px;
+    color: #777;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
     outline: none;
-}
-
-.categories {
-    display: flex;
-    gap: 7px;
-    flex-wrap: wrap;
-}
-
-.categories button {
-    padding: 8px 13px;
-    border: 1px solid #222;
-    border-radius: 9px;
-    background: #edf0ff;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.categories button.active {
-    background: #8296ca;
-}
-
-.menu-content {
     background: transparent;
-}
-
-.table-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 0 6px 15px;
-}
-
-.table-header h3 {
     font-size: 18px;
 }
 
-.add-menu {
-    background: #8296ca;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: bold;
+.kategori {
+    display: flex;
+    gap: 5px;
+}
+
+.filter-btn {
+    padding: 7px 13px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    background: #edf0ff;
+    font-size: 16px;
     cursor: pointer;
 }
 
-.add-menu:hover {
-    background: #7188c4;
+.filter-btn:hover,
+.filter-btn.active {
+    background: #b9cefa;
+}
+
+.daftar-menu {
+    margin-top: 24px;
+    background: #f4f4f4;
+    border-radius: 10px;
+    padding: 18px 20px;
+}
+
+.judul-tabel h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
 }
 
 .table-container {
-    background: white;
-    border: 1px solid #d3d8e8;
-    border-radius: 12px;
+    width: 100%;
     overflow-x: auto;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 700px;
+    background: #f4f4f4;
 }
 
 thead {
-    background: #dce4fa;
+    background: #c1ceeb;
 }
 
 th {
-    padding: 14px 12px;
+    padding: 12px 10px;
     text-align: left;
     font-size: 14px;
+    color: #555;
 }
 
 td {
-    padding: 8px 12px;
-    border-top: 1px solid #e5e5e5;
+    padding: 7px 10px;
+    border-bottom: 1px solid #ccc;
     font-size: 14px;
 }
 
-tbody tr:hover {
-    background: #f7f8fc;
-}
-
-.menu-image {
+.menu-gambar {
     width: 48px;
     height: 42px;
     object-fit: cover;
     border-radius: 7px;
-    border: 1px solid #ddd;
     display: block;
 }
 
-.action {
-    display: flex;
-    gap: 7px;
-}
-
 .edit-btn,
-.delete-btn {
+.hapus-btn {
     border: none;
-    padding: 7px 10px;
+    padding: 6px 11px;
     border-radius: 6px;
     cursor: pointer;
     font-size: 12px;
+    margin-right: 4px;
 }
 
 .edit-btn {
-    background: #dce8ff;
-    color: #2856a5;
+    background: #bfd4ff;
+    color: #173d87;
 }
 
-.delete-btn {
-    background: #ffe1e1;
-    color: #c03939;
+.hapus-btn {
+    background: #f4caca;
+    color: #a52a2a;
 }
 
-.edit-btn:hover {
-    background: #bfd3ff;
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-top: 18px;
 }
 
-.delete-btn:hover {
-    background: #ffcaca;
+.pagination button {
+    padding: 7px 12px;
+    border: 1px solid #b6c3df;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
 }
 
-@media (max-width: 950px) {
-    .filter-bar {
+.pagination button.active {
+    background: #7187bd;
+    color: white;
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .content {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+        padding: 20px;
+    }
+
+    .filter-menu {
         align-items: stretch;
         flex-direction: column;
     }
 
-    .filter-bar input {
-        width: 100%;
+    .kategori {
+        flex-wrap: wrap;
     }
 }
 
-@media (max-width: 750px) {
+@media (max-width: 600px) {
     .sidebar {
-        width: 70px;
-        min-width: 70px;
-        padding: 12px 8px;
+        width: 180px;
+        min-width: 180px;
+        padding: 12px;
     }
 
-    .logo {
-        justify-content: center;
+    .content {
+        width: calc(100% - 180px);
+        margin-left: 180px;
+        padding: 15px;
     }
 
-    .logo > div:last-child,
-    nav span,
-    .admin span {
-        display: none;
-    }
-
-    nav a {
-        justify-content: center;
-        padding: 13px 5px;
-    }
-
-    .admin {
-        justify-content: center;
-        padding: 7px;
-    }
-
-    .main {
-        padding: 16px 12px;
-    }
-}
-
-@media (max-width: 500px) {
-    .statistics {
+    .statistik {
         grid-template-columns: 1fr;
-    }
-
-    header h1 {
-        font-size: 23px;
-    }
-
-    .table-header {
-        gap: 10px;
-    }
-
-    .add-menu {
-        padding: 9px 10px;
-        font-size: 12px;
     }
 }

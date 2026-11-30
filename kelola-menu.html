@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,74 +9,78 @@
 </head>
 <body>
 
-<div class="container">
-
     <aside class="sidebar">
         <div class="logo">
             <div class="logo-icon">🍽️</div>
             <div>
                 <h2><span>Restory</span>Kasir</h2>
-                <small>Sistem Kasir Restoran</small>
+                <p>Sistem Kasir Restoran</p>
             </div>
         </div>
 
-        <nav>
-            <a href="dashboard.html">⌂ <span>Dashboard</span></a>
-            <a href="kasir.html">🛒 <span>Kasir</span></a>
-            <a href="kelola-menu.html" class="active">▦ <span>Kelola Menu</span></a>
-            <a href="kelola-laporan.html">▤ <span>Kelola Laporan</span></a>
-            <a href="kelola-profil.html">◎ <span>Kelola Profil</span></a>
+        <nav class="menu-sidebar">
+            <a href="dashboard.html">
+                <span>⌂</span> Dashboard
+            </a>
+            <a href="kasir.html">
+                <span>🛒</span> Kasir
+            </a>
+            <a href="kelola-menu.html" class="active">
+                <span>▦</span> Kelola Menu
+            </a>
+            <a href="kelola-laporan.html">
+                <span>▤</span> Kelola Laporan
+            </a>
+            <a href="kelola-profil.html">
+                <span>◎</span> Kelola Profil
+            </a>
         </nav>
 
         <div class="admin">
             <div class="admin-icon">A</div>
-            <span>Admin</span>
+            <b>Admin</b>
         </div>
     </aside>
 
-    <main class="main">
-
+    <main class="content">
         <header>
             <h1>Menu Makanan</h1>
             <p>Kelola daftar makanan & harga restoran.</p>
         </header>
 
-        <div class="statistics">
+        <section class="statistik">
             <div class="stat-card">
                 <p>Total Menu</p>
-                <h2 id="totalMenu">12</h2>
+                <h2 id="totalMenu">56</h2>
             </div>
-
             <div class="stat-card">
                 <p>Menu tersedia</p>
-                <h2 id="availableMenu">12</h2>
+                <h2 id="menuTersedia">54</h2>
             </div>
-
             <div class="stat-card">
                 <p>Stok menipis</p>
                 <h2>4</h2>
             </div>
-        </div>
+        </section>
 
-        <div class="filter-bar">
-            <input type="text" id="search"
-                placeholder="⌕   Cari nama makanan">
-
-            <div class="categories">
-                <button class="active" data-category="Semua">Semua</button>
-                <button data-category="Makanan">Makanan</button>
-                <button data-category="Minuman">Minuman</button>
-                <button data-category="Snack">Snack</button>
-                <button data-category="Dessert">Dessert</button>
+        <section class="filter-menu">
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" id="cariMenu" placeholder="Cari nama makanan">
             </div>
-        </div>
 
-        <section class="menu-content">
-            <div class="table-header">
+            <div class="kategori">
+                <button class="filter-btn active" data-kategori="Semua">Semua</button>
+                <button class="filter-btn" data-kategori="Makanan">Makanan</button>
+                <button class="filter-btn" data-kategori="Minuman">Minuman</button>
+                <button class="filter-btn" data-kategori="Snack">Snack</button>
+                <button class="filter-btn" data-kategori="Dessert">Dessert</button>
+            </div>
+        </section>
+
+        <section class="daftar-menu">
+            <div class="judul-tabel">
                 <h3>Daftar Menu</h3>
-                <button class="add-menu" onclick="addMenu()">
-                    + Tambah Menu
-                </button>
             </div>
 
             <div class="table-container">
@@ -87,18 +92,17 @@
                             <th>Nama Menu</th>
                             <th>Kategori</th>
                             <th>Harga</th>
-                            <th>Edit Menu</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
-
-                    <tbody id="menuTable"></tbody>
+                    <tbody id="tabelMenu"></tbody>
                 </table>
             </div>
+
+            <div class="pagination" id="pagination"></div>
         </section>
-
     </main>
-</div>
 
-<script src="kelola-menu.js"></script>
+    <script src="kelola-menu.js"></script>
 </body>
 </html>
