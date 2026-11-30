@@ -16,13 +16,17 @@ body {
 }
 
 .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 277px;
-    min-width: 277px;
-    background: #06204b;
-    min-height: 100vh;
+    height: 100vh;
+    background-color: #06204b;
     padding: 20px;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
 }
 
 .logo {
@@ -30,83 +34,112 @@ body {
     align-items: center;
     gap: 12px;
     margin-bottom: 55px;
+    flex-shrink: 0;
 }
 
-.logo-icon {
-    width: 50px;
+.logo img {
+    width: 52px;
     height: 45px;
-    background: white;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    font-size: 25px;
+    object-fit: contain;
 }
 
 .logo h2 {
+    font-size: 22px;
     color: white;
-    font-size: 20px;
+    margin: 0;
 }
 
 .logo h2 span {
-    color: #d18a91;
+    color: #d18b82;
 }
 
-.logo small {
-    color: white;
+.logo p {
     font-size: 11px;
+    color: white;
+    margin-top: 2px;
 }
 
-nav {
+.menu {
     display: flex;
     flex-direction: column;
-    gap: 13px;
+    gap: 14px;
+    width: 100%;
 }
 
-nav a {
+.menu a {
+    height: 37px;
+    width: 100%;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 11px;
-    background: #edf0ff;
-    border-radius: 10px;
-    color: #666;
+    padding: 0 12px;
+    background-color: #edf0ff;
+    color: #777;
     text-decoration: none;
+    border-radius: 10px;
     font-size: 14px;
     font-weight: bold;
+    flex-shrink: 0;
+    transition: 0.2s;
 }
 
-nav a.active,
-nav a:hover {
-    background: #bcd2ff;
+.menu a svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #888;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
 }
 
-.admin {
+.menu a.active {
+    background-color: #bfd3fa;
+    color: #666;
+}
+
+.menu a:hover {
+    background-color: #bfd3fa;
+}
+
+.admin-profile {
     margin-top: auto;
-    padding: 9px 13px;
-    background: #edf0ff;
+    width: 100%;
+    height: 60px;
+    min-height: 60px;
+    background-color: #edf0ff;
     border-radius: 10px;
     display: flex;
     align-items: center;
-    gap: 13px;
-    font-size: 14px;
-    font-weight: bold;
+    gap: 12px;
+    padding: 8px;
+    flex-shrink: 0;
 }
 
-.admin-icon {
+.admin-profile .avatar {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: #b9d0ff;
+    background-color: #bfd3fa;
     color: white;
-    display: grid;
-    place-items: center;
-    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    font-weight: bold;
 }
 
-.main {
-    flex: 1;
-    min-width: 0;
-    padding: 17px 28px;
+.admin-profile span {
+    font-size: 14px;
+    font-weight: bold;
+    color: black;
+}
+
+.main-content {
+    margin-left: 277px;
+    width: calc(100% - 277px);
+    min-height: 100vh;
 }
 
 header {
