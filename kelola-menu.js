@@ -3,61 +3,79 @@ const menu = [
         nama: "Nasi Goreng Spesial",
         kategori: "Makanan",
         harga: 25000,
-        gambar: "gambar/nasi-goreng.jpg"
+        gambar: "nasi-goreng.jpg"
     },
     {
         nama: "Es Teh Manis",
         kategori: "Minuman",
         harga: 8000,
-        gambar: "gambar/es-teh.jpg"
+        gambar: "esteh.jpg"
     },
     {
         nama: "Fuyunghai",
         kategori: "Makanan",
         harga: 28000,
-        gambar: "gambar/fuyunghai.jpg"
+        gambar: "fuyunghai.jpg"
     },
     {
         nama: "Onion Ring",
         kategori: "Snack",
         harga: 18000,
-        gambar: "gambar/onion-ring.jpg"
+        gambar: "onion-ring.jpg"
     },
     {
         nama: "Matcha Latte",
         kategori: "Minuman",
         harga: 20000,
-        gambar: "gambar/matcha.jpg"
+        gambar: "matcha-latte.jpg"
     },
     {
         nama: "Burn Cheesecake",
         kategori: "Dessert",
-        harga: 28000,
-        gambar: "gambar/cheesecake.jpg"
+        harga: 36000,
+        gambar: "cheesecake.jpg"
     },
     {
         nama: "Sop Iga",
         kategori: "Makanan",
-        harga: 35000,
-        gambar: "gambar/sop-iga.jpg"
+        harga: 30000,
+        gambar: "sop-iga.jpg"
     },
     {
         nama: "Tiramisu",
         kategori: "Dessert",
-        harga: 22000,
-        gambar: "gambar/tiramisu.jpg"
+        harga: 35000,
+        gambar: "tiramisu.jpg"
     },
     {
-        nama: "Kentang Goreng",
+        nama: "Mix Plater",
         kategori: "Snack",
-        harga: 15000,
-        gambar: "gambar/kentang.jpg"
+        harga: 18000,
+        gambar: "mix-plater.jpg"
     },
     {
         nama: "Jus Alpukat",
         kategori: "Minuman",
         harga: 18000,
-        gambar: "gambar/jus-alpukat.jpg"
+        gambar: "jus-alpukat.jpg"
+    },
+    {
+        nama: "Air Mineral",
+        kategori: "Minuman",
+        harga: 8000,
+        gambar: "air-mineral,jpg"
+    },
+    {
+        nama: "Pizza",
+        kategori: "Makanan",
+        harga: 130000,
+        gambar: "pizza.jpg"
+    },
+    {
+        nama: "Steak Wagyu",
+        kategori: "Makanan"
+        harga: 199000,
+        gambar: "steak.jpg"
     }
 ];
 
