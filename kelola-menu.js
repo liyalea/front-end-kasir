@@ -1,268 +1,292 @@
-const menu = [
+let menus = [
     {
-        nama: "Nasi Goreng Spesial",
-        kategori: "Makanan",
-        harga: 25000,
-        gambar: "nasi-goreng.jpg"
+        name: "Nasi Goreng Spesial",
+        category: "Makanan",
+        price: 25000,
+        image: "nasi-goreng.jpg"
     },
     {
-        nama: "Es Teh Manis",
-        kategori: "Minuman",
-        harga: 8000,
-        gambar: "esteh.jpg"
+        name: "Sop Iga",
+        category: "Makanan",
+        price: 30000,
+        image: "sop-iga.jpg"
     },
     {
-        nama: "Fuyunghai",
-        kategori: "Makanan",
-        harga: 28000,
-        gambar: "fuyunghai.jpg"
+        name: "Es Teh",
+        category: "Minuman",
+        price: 8000,
+        image: "esteh.jpg"
     },
     {
-        nama: "Onion Ring",
-        kategori: "Snack",
-        harga: 18000,
-        gambar: "onion-ring.jpg"
+        name: "Tiramisu",
+        category: "Dessert",
+        price: 35000,
+        image: "tiramisu.jpg"
     },
     {
-        nama: "Matcha Latte",
-        kategori: "Minuman",
-        harga: 20000,
-        gambar: "matcha-latte.jpg"
+        name: "Fuyunghai",
+        category: "Makanan",
+        price: 28000,
+        image: "fuyunghai.jpg"
     },
     {
-        nama: "Burn Cheesecake",
-        kategori: "Dessert",
-        harga: 36000,
-        gambar: "cheesecake.jpg"
+        name: "Matcha Latte",
+        category: "Minuman",
+        price: 20000,
+        image: "matcha-latte.jpg"
     },
     {
-        nama: "Sop Iga",
-        kategori: "Makanan",
-        harga: 30000,
-        gambar: "sop-iga.jpg"
+        name: "Mix Plater",
+        category: "Snack",
+        price: 18000,
+        image: "mix-plater.jpg"
     },
     {
-        nama: "Tiramisu",
-        kategori: "Dessert",
-        harga: 35000,
-        gambar: "tiramisu.jpg"
+        name: "Onion Ring",
+        category: "Snack",
+        price: 18000,
+        image: "onion-ring.jpg"
     },
     {
-        nama: "Mix Plater",
-        kategori: "Snack",
-        harga: 18000,
-        gambar: "mix-plater.jpg"
+        name: "Steak Wagyu",
+        category: "Makanan",
+        price: 199000,
+        image: "steak.jpg"
     },
     {
-        nama: "Jus Alpukat",
-        kategori: "Minuman",
-        harga: 18000,
-        gambar: "jus-alpukat.jpg"
+        name: "Burn Cheesecake",
+        category: "Dessert",
+        price: 36000,
+        image: "burn-cheesecake.jpg"
     },
     {
-        nama: "Air Mineral",
-        kategori: "Minuman",
-        harga: 8000,
-        gambar: "air-mineral,jpg"
+        name: "Pizza",
+        category: "Makanan",
+        price: 130000,
+        image: "pizza.jpg"
     },
     {
-        nama: "Pizza",
-        kategori: "Makanan",
-        harga: 130000,
-        gambar: "pizza.jpg"
-    },
-    {
-        nama: "Steak Wagyu",
-        kategori: "Makanan",
-        harga: 199000,
-        gambar: "steak.jpg"
+        name: "Air Mineral",
+        category: "Minuman",
+        price: 8000,
+        image: "air-mineral.jpg"
     }
 ];
 
-let kategoriAktif = "Semua";
-let halamanAktif = 1;
-const jumlahPerHalaman = 5;
+let activeCategory = "Semua";
+let currentPage = 1;
+let itemsPerPage = 5;
 
-const tabelMenu = document.getElementById("tabelMenu");
-const pagination = document.getElementById("pagination");
-const cariMenu = document.getElementById("cariMenu");
+const table = document.getElementById("menuTable");
+const search = document.getElementById("search");
 
-function rupiah(angka) {
-    return "Rp " + angka.toLocaleString("id-ID");
+function rupiah(number) {
+    return "Rp " + number.toLocaleString("id-ID");
 }
 
-function dataTerfilter() {
-    const kataKunci = cariMenu.value.toLowerCase();
+function showTable() {
+    const keyword = search.value.toLowerCase();
 
-    return menu.filter(item => {
-        const cocokNama = item.nama.toLowerCase().includes(kataKunci);
-        const cocokKategori =
-            kategoriAktif === "Semua" ||
-            item.kategori === kategoriAktif;
-
-        return cocokNama && cocokKategori;
+    const filtered = menus.filter(menu => {
+        return menu.name.toLowerCase().includes(keyword) &&
+            (activeCategory === "Semua" ||
+             menu.category === activeCategory);
     });
-}
 
-function tampilkanMenu() {
-    const hasil = dataTerfilter();
-    const totalHalaman = Math.max(
-        1,
-        Math.ceil(hasil.length / jumlahPerHalaman)
-    );
+    const totalPages = Math.ceil(filtered.length / itemsPerPage);
 
-    if (halamanAktif > totalHalaman) {
-        halamanAktif = totalHalaman;
+    if (currentPage > totalPages) {
+        currentPage = Math.max(1, totalPages);
     }
 
-    const awal = (halamanAktif - 1) * jumlahPerHalaman;
-    const menuHalaman = hasil.slice(awal, awal + jumlahPerHalaman);
+    const start = (currentPage - 1) * itemsPerPage;
+    const paginatedMenus = filtered.slice(start, start + itemsPerPage);
 
-    tabelMenu.innerHTML = "";
+    table.innerHTML = "";
 
-    if (menuHalaman.length === 0) {
-        tabelMenu.innerHTML = `
+    if (paginatedMenus.length === 0) {
+        table.innerHTML = `
             <tr>
-                <td colspan="6" style="text-align:center;padding:20px">
+                <td colspan="6" style="text-align:center;padding:25px;">
                     Menu tidak ditemukan
                 </td>
             </tr>
         `;
     }
 
-    menuHalaman.forEach((item, index) => {
-        const nomor = awal + index + 1;
+    paginatedMenus.forEach(menu => {
+        const index = menus.indexOf(menu);
 
-        tabelMenu.innerHTML += `
+        table.innerHTML += `
             <tr>
-                <td>${nomor}</td>
+                <td>${index + 1}</td>
                 <td>
-                    <img class="menu-gambar"
-                    src="${item.gambar}"
-                    alt="${item.nama}"
-                    onerror="this.src='gambar/default.jpg'">
+                    <img class="menu-image"
+                        src="${menu.image}"
+                        alt="${menu.name}"
+                        onerror="this.style.display='none'">
                 </td>
-                <td>${item.nama}</td>
-                <td>${item.kategori}</td>
-                <td>${rupiah(item.harga)}</td>
+                <td>${menu.name}</td>
+                <td>${menu.category}</td>
+                <td>${rupiah(menu.price)}</td>
                 <td>
-                    <button class="edit-btn"
-                    onclick="editMenu(${menu.indexOf(item)})">
-                        Edit
-                    </button>
-                    <button class="hapus-btn"
-                    onclick="hapusMenu(${menu.indexOf(item)})">
-                        Hapus
-                    </button>
+                    <div class="action">
+                        <button class="edit-btn" onclick="editMenu(${index})">
+                            Edit
+                        </button>
+                        <button class="delete-btn" onclick="deleteMenu(${index})">
+                            Hapus
+                        </button>
+                    </div>
                 </td>
             </tr>
         `;
     });
 
-    tampilkanPagination(totalHalaman);
+    document.getElementById("totalMenu").innerText = menus.length;
+    document.getElementById("availableMenu").innerText = menus.length;
+
+    showPagination(totalPages);
 }
 
-function tampilkanPagination(totalHalaman) {
+function showPagination(totalPages) {
+    const pagination = document.getElementById("pagination");
+
     pagination.innerHTML = "";
 
-    const sebelumnya = document.createElement("button");
-    sebelumnya.textContent = "Sebelumnya";
-    sebelumnya.disabled = halamanAktif === 1;
-    sebelumnya.onclick = () => {
-        halamanAktif--;
-        tampilkanMenu();
+    const previous = document.createElement("button");
+    previous.innerText = "Sebelumnya";
+    previous.disabled = currentPage === 1;
+
+    previous.onclick = function() {
+        currentPage--;
+        showTable();
     };
-    pagination.appendChild(sebelumnya);
 
-    for (let i = 1; i <= totalHalaman; i++) {
-        const tombol = document.createElement("button");
-        tombol.textContent = i;
+    pagination.appendChild(previous);
 
-        if (i === halamanAktif) {
-            tombol.classList.add("active");
+    for (let i = 1; i <= totalPages; i++) {
+        const button = document.createElement("button");
+
+        button.innerText = i;
+
+        if (i === currentPage) {
+            button.classList.add("active");
         }
 
-        tombol.onclick = () => {
-            halamanAktif = i;
-            tampilkanMenu();
+        button.onclick = function() {
+            currentPage = i;
+            showTable();
         };
 
-        pagination.appendChild(tombol);
+        pagination.appendChild(button);
     }
 
-    const selanjutnya = document.createElement("button");
-    selanjutnya.textContent = "Selanjutnya";
-    selanjutnya.disabled = halamanAktif === totalHalaman;
-    selanjutnya.onclick = () => {
-        halamanAktif++;
-        tampilkanMenu();
+    const next = document.createElement("button");
+    next.innerText = "Selanjutnya";
+    next.disabled = currentPage === totalPages || totalPages === 0;
+
+    next.onclick = function() {
+        currentPage++;
+        showTable();
     };
-    pagination.appendChild(selanjutnya);
+
+    pagination.appendChild(next);
 }
 
-function editMenu(index) {
-    const item = menu[index];
-
-    const nama = prompt("Masukkan nama menu:", item.nama);
-    if (nama === null || nama.trim() === "") return;
-
-    const kategori = prompt(
-        "Masukkan kategori (Makanan, Minuman, Snack, Dessert):",
-        item.kategori
-    );
-
-    if (kategori === null) return;
-
-    const daftarKategori = ["Makanan", "Minuman", "Snack", "Dessert"];
-    const kategoriDipilih = daftarKategori.find(
-        k => k.toLowerCase() === kategori.trim().toLowerCase()
-    );
-
-    if (!kategoriDipilih) {
-        alert("Kategori tidak sesuai.");
-        return;
-    }
-
-    const harga = prompt("Masukkan harga menu:", item.harga);
-    if (harga === null || harga.trim() === "") return;
-
-    if (isNaN(harga) || Number(harga) < 0) {
-        alert("Harga harus berupa angka.");
-        return;
-    }
-
-    item.nama = nama.trim();
-    item.kategori = kategoriDipilih;
-    item.harga = Number(harga);
-
-    tampilkanMenu();
-}
-
-function hapusMenu(index) {
-    const yakin = confirm("Yakin ingin menghapus menu ini?");
-
-    if (yakin) {
-        menu.splice(index, 1);
-        tampilkanMenu();
-    }
-}
-
-cariMenu.addEventListener("input", () => {
-    halamanAktif = 1;
-    tampilkanMenu();
+search.addEventListener("input", function() {
+    currentPage = 1;
+    showTable();
 });
 
-document.querySelectorAll(".filter-btn").forEach(tombol => {
-    tombol.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(btn => {
-            btn.classList.remove("active");
-        });
+document.querySelectorAll(".categories button").forEach(button => {
+    button.addEventListener("click", function() {
+        document.querySelectorAll(".categories button")
+            .forEach(btn => btn.classList.remove("active"));
 
-        tombol.classList.add("active");
-        kategoriAktif = tombol.dataset.kategori;
-        halamanAktif = 1;
-        tampilkanMenu();
+        this.classList.add("active");
+        activeCategory = this.dataset.category;
+
+        currentPage = 1;
+        showTable();
     });
 });
 
-tampilkanMenu();
+function addMenu() {
+    const name = prompt("Masukkan nama menu:");
+    if (!name || !name.trim()) return;
+
+    const category = prompt(
+        "Masukkan kategori (Makanan, Minuman, Snack, Dessert):"
+    );
+
+    if (!["Makanan", "Minuman", "Snack", "Dessert"].includes(category)) {
+        alert("Kategori tidak sesuai!");
+        return;
+    }
+
+    const price = Number(prompt("Masukkan harga menu:"));
+
+    if (!Number.isFinite(price) || price <= 0) {
+        alert("Harga tidak valid!");
+        return;
+    }
+
+    const image = prompt("Masukkan nama file gambar menu:");
+
+    if (!image || !image.trim()) return;
+
+    menus.push({
+        name: name.trim(),
+        category,
+        price,
+        image: image.trim()
+    });
+
+    currentPage = Math.ceil(menus.length / itemsPerPage);
+    showTable();
+}
+
+function editMenu(index) {
+    const menu = menus[index];
+
+    const name = prompt("Edit nama menu:", menu.name);
+    if (name === null || !name.trim()) return;
+
+    const category = prompt("Edit kategori:", menu.category);
+
+    if (!["Makanan", "Minuman", "Snack", "Dessert"].includes(category)) {
+        alert("Kategori tidak sesuai!");
+        return;
+    }
+
+    const price = Number(prompt("Edit harga:", menu.price));
+
+    if (!Number.isFinite(price) || price <= 0) {
+        alert("Harga tidak valid!");
+        return;
+    }
+
+    const image = prompt("Edit nama file gambar:", menu.image);
+    if (!image || !image.trim()) return;
+
+    menus[index] = {
+        name: name.trim(),
+        category,
+        price,
+        image: image.trim()
+    };
+
+    showTable();
+}
+
+function deleteMenu(index) {
+    const yakin = confirm("Apakah kamu yakin ingin menghapus menu ini?");
+
+    if (yakin) {
+        menus.splice(index, 1);
+        showTable();
+    }
+}
+
+showTable();
