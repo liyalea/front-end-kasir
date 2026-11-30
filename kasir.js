@@ -3,73 +3,73 @@ const menus = [
         name: "Nasi Goreng Spesial",
         category: "Makanan",
         price: 25000,
-        image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=500"
+        image: "nasi-goreng.jpg"
     },
     {
         name: "Sop Iga",
         category: "Makanan",
         price: 30000,
-        image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=500"
+        image: "sop-iga.jpg"
     },
     {
         name: "Es Teh",
         category: "Minuman",
         price: 8000,
-        image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500"
+        image: "esteh.jpg"
     },
     {
         name: "Tiramisu",
         category: "Dessert",
         price: 35000,
-        image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=500"
+        image: "tiramisu.jpg"
     },
     {
         name: "Fuyunghai",
         category: "Makanan",
         price: 28000,
-        image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500"
+        image: "fuyunghai.jpg"
     },
     {
         name: "Matcha Latte",
         category: "Minuman",
         price: 20000,
-        image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=500"
+        image: "matcha-latte.jpg"
     },
     {
         name: "Mix Plater",
         category: "Snack",
         price: 18000,
-        image: "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=500"
+        image: "mix-plater.jpg"
     },
     {
         name: "Onion Ring",
         category: "Snack",
         price: 18000,
-        image: "https://images.unsplash.com/photo-1639024471283-03518883512d?w=500"
+        image: "onion-ring.jpg"
     },
     {
         name: "Steak Wagyu",
         category: "Makanan",
         price: 199000,
-        image: "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=500"
+        image: "steak.jpg"
     },
     {
         name: "Burn Cheesecake",
         category: "Dessert",
         price: 36000,
-        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500"
+        image: "burn-cheesecake.jpg"
     },
     {
         name: "Pizza",
         category: "Makanan",
         price: 130000,
-        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500"
+        image: "pizza.jpg"
     },
     {
         name: "Air Mineral",
         category: "Minuman",
         price: 8000,
-        image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500"
+        image: "air-mineral.jpg"
     }
 ];
 
