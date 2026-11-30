@@ -73,7 +73,7 @@ const menu = [
     },
     {
         nama: "Steak Wagyu",
-        kategori: "Makanan"
+        kategori: "Makanan",
         harga: 199000,
         gambar: "steak.jpg"
     }
