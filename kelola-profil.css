@@ -18,7 +18,8 @@ body {
 .sidebar {
     width: 277px;
     min-width: 277px;
-    background: #06204d;
+    background: #06204b;
+    min-height: 100vh;
     padding: 20px;
     display: flex;
     flex-direction: column;

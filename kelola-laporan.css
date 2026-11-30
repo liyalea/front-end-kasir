@@ -14,12 +14,12 @@ body {
 
 .sidebar {
     width: 277px;
+    min-width: 277px;
+    background: #06204b;
     min-height: 100vh;
-    background: #061e49;
     padding: 20px;
     display: flex;
     flex-direction: column;
-    flex-shrink: 0;
 }
 
 .logo {
