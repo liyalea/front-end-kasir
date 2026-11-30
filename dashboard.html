@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RestoryKasir</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-img">🍽️</div>
+                <div class="logo-text">
+                    <h2><span>Restory</span>Kasir</h2>
+                    <small>Sistem Kasir Restoran</small>
+                </div>
+            </div>
+
+            <nav>
+                <a href="dashboard.html" class="active">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="kasir.html">
+                    <span>🛒</span> Kasir
+                </a>
+
+                <a href="menu.html">
+                    <span>▦</span> Kelola Menu
+                </a>
+
+                <a href="laporan.html">
+                    <span>▤</span> Kelola Laporan
+                </a>
+
+                <a href="profil.html">
+                    <span>◎</span> Kelola Profil
+                </a>
+            </nav>
+
+            <div class="admin">
+                <div class="admin-icon">A</div>
+                <div class="admin-text">Admin Kasir</div>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <h2>Dashboard</h2>
+            </header>
+
+            <section class="content">
+
+                <div class="welcome">
+                    <h1>Selamat Datang</h1>
+                    <p>Pantau penjualan dan aktivitas restoran hari ini.</p>
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <div class="left-section">
+
+                        <div class="stat-card">
+                            <p>Penjualan Hari Ini</p>
+                            <h2>Rp 8.490.000</h2>
+                            <span class="green">↑ 10,4% dari kemarin</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Total Transaksi</p>
+                            <h2>165</h2>
+                            <span class="green">↑ 24 Transaksi</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Pesanan Aktif</p>
+                            <h2>12</h2>
+                            <span class="warning">Perlu diproses</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Stok menipis</p>
+                            <h2>9</h2>
+                            <span class="warning">Restok</span>
+                        </div>
+
+                    </div>
+
+                    <div class="right-section">
+
+                        <div class="chart-card">
+
+                            <h2>Penjualan 7 Hari Terakhir</h2>
+
+                            <div class="chart">
+
+                                <div class="chart-item">
+                                    <span>6,8jt</span>
+                                    <div class="bar" style="height: 93px;"></div>
+                                    <p>Sen</p>
+                                </div>
+
+                                <div class="chart-item">
+                                    <span>7,2jt</span>
+                                    <div class="bar" style="height: 113px;"></div>
+                                    <p>Sel</p>
+                                </div>
+
+                                <div class="chart-item">
+                                    <span>6,9jt</span>
+                                    <div class="bar" style="height: 103px;"></div>
+                                    <p>Rab</p>
+                                </div>
+
+                                <div class="chart-item">
+                                    <span>8,1jt</span>
+                                    <div class="bar" style="height: 145px;"></div>
+                                    <p>Kam</p>
+                                </div>
+
+                                <div class="chart-item">
+                                    <span>7,6jt</span>
+                                    <div class="bar" style="height: 132px;"></div>
+                                    <p>Jum</p>
+                                </div>
+
+                                <div class="chart-item">
+                                    <span>8,9jt</span>
+                                    <div class="bar" style="height: 166px;"></div>
+                                    <p>Sab</p>
+                                </div>
+
+                                <div class="chart-item">
+                                    <span>8,4jt</span>
+                                    <div class="bar" style="height: 157px;"></div>
+                                    <p>Min</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="menu-card">
+
+                            <h2>Menu Terlaris</h2>
+
+                            <div class="menu-list">
+
+                                <div class="menu-item">
+                                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=150" alt="Nasi Goreng">
+                                    <h3>Nasi Goreng Spesial</h3>
+                                    <span>167 porsi</span>
+                                </div>
+
+                                <div class="menu-item">
+                                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=150" alt="Sop Iga">
+                                    <h3>Sop Iga</h3>
+                                    <span>140 porsi</span>
+                                </div>
+
+                                <div class="menu-item">
+                                    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=150" alt="Tiramisu">
+                                    <h3>Tiramisu</h3>
+                                    <span>128 porsi</span>
+                                </div>
+
+                                <div class="menu-item">
+                                    <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=150" alt="Es Teh">
+                                    <h3>Es Teh Manis</h3>
+                                    <span>110 porsi</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

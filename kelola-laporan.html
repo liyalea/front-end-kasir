@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Laporan - RestoryKasir</title>
+    <link rel="stylesheet" href="kelola-laporan.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🖨️</div>
+            <div>
+                <h2><span>Restory</span>Kasir</h2>
+                <small>Sistem Kasir Restoran</small>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="dashboard.html">
+                <span>⌂</span> Dashboard
+            </a>
+            <a href="kasir.html">
+                <span>🛒</span> Kasir
+            </a>
+            <a href="kelola-menu.html">
+                <span>▦</span> Kelola Menu
+            </a>
+            <a href="kelola-laporan.html" class="active">
+                <span>▤</span> Kelola Laporan
+            </a>
+            <a href="kelola-profil.html">
+                <span>◎</span> Kelola Profil
+            </a>
+        </nav>
+
+        <div class="admin">
+            <div class="avatar">A</div>
+            <strong>Admin Kasir</strong>
+        </div>
+    </aside>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>Kelola Laporan</h1>
+            <p>Lihat dan kelola transaksi laporan.</p>
+        </header>
+
+        <section class="summary">
+            <div class="summary-card">
+                <h2>Rp 8.490.000</h2>
+                <p>Total pendapatan</p>
+            </div>
+
+            <div class="summary-card">
+                <h2>165</h2>
+                <p>Total transaksi</p>
+            </div>
+
+            <div class="summary-card">
+                <h2>375</h2>
+                <p>Menu terjual</p>
+            </div>
+
+            <div class="summary-card">
+                <h2>Rp 56.000</h2>
+                <p>Rata-rata transaksi</p>
+            </div>
+        </section>
+
+        <section class="filter-box">
+            <h3>Filter Laporan</h3>
+
+            <div class="filter-content">
+                <div class="filter-item">
+                    <label>Tanggal Mulai</label>
+                    <div class="fake-input">mm/dd/yyyy <span>▣</span></div>
+                </div>
+
+                <div class="filter-item">
+                    <label>Tanggal Akhir</label>
+                    <div class="fake-input">mm/dd/yyyy <span>▣</span></div>
+                </div>
+
+                <div class="filter-item">
+                    <label>Metode Pembayaran</label>
+                    <div class="fake-input select-box">Semua metode</div>
+                </div>
+
+                <button class="filter-button" type="button">Tampilkan</button>
+            </div>
+        </section>
+
+        <section class="transaction-box">
+            <div class="table-heading">
+                <h3>Data Transaksi</h3>
+                <button class="print-button" onclick="cetakLaporan()">
+                    🖨️ Cetak
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>ID TRANSAKSI</th>
+                            <th>TANGGAL</th>
+                            <th>KASIR</th>
+                            <th>TOTAL</th>
+                            <th>PEMBAYARAN</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>#TRX001</td>
+                            <td>19/09/2026</td>
+                            <td>Yuna</td>
+                            <td>Rp 85.000</td>
+                            <td class="debit">Debit</td>
+                            <td><span class="status">Selesai</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>#TRX002</td>
+                            <td>19/09/2026</td>
+                            <td>Yuna</td>
+                            <td>Rp 79.000</td>
+                            <td class="debit">Debit</td>
+                            <td><span class="status">Selesai</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>#TRX003</td>
+                            <td>19/09/2026</td>
+                            <td>Yuna</td>
+                            <td>Rp 50.000</td>
+                            <td class="tunai">Tunai</td>
+                            <td><span class="status">Selesai</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>4</td>
+                            <td>#TRX004</td>
+                            <td>18/09/2026</td>
+                            <td>Sean</td>
+                            <td>Rp 115.000</td>
+                            <td class="qris">QRIS</td>
+                            <td><span class="status">Selesai</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>5</td>
+                            <td>#TRX005</td>
+                            <td>18/09/2026</td>
+                            <td>Sean</td>
+                            <td>Rp 96.000</td>
+                            <td class="tunai">Tunai</td>
+                            <td><span class="status">Selesai</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="kelola-laporan.js"></script>
+</body>
+</html>

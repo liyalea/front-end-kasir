@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Menu - RestoryKasir</title>
+    <link rel="stylesheet" href="kelola-menu.css">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🍽️</div>
+            <div>
+                <h2><span>Restory</span>Kasir</h2>
+                <small>Sistem Kasir Restoran</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">⌂ <span>Dashboard</span></a>
+            <a href="kasir.html">🛒 <span>Kasir</span></a>
+            <a href="kelola-menu.html" class="active">▦ <span>Kelola Menu</span></a>
+            <a href="kelola-laporan.html">▤ <span>Kelola Laporan</span></a>
+            <a href="kelola-profil.html">◎ <span>Kelola Profil</span></a>
+        </nav>
+
+        <div class="admin">
+            <div class="admin-icon">A</div>
+            <span>Admin Kasir</span>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header>
+            <h1>Menu Makanan</h1>
+            <p>Kelola daftar makanan & harga restoran.</p>
+        </header>
+
+        <div class="statistics">
+            <div class="stat-card">
+                <p>Total Menu</p>
+                <h2 id="totalMenu">12</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Menu tersedia</p>
+                <h2 id="availableMenu">12</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Stok menipis</p>
+                <h2>4</h2>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <input type="text" id="search"
+                placeholder="⌕   Cari nama makanan">
+
+            <div class="categories">
+                <button class="active" data-category="Semua">Semua</button>
+                <button data-category="Makanan">Makanan</button>
+                <button data-category="Minuman">Minuman</button>
+                <button data-category="Snack">Snack</button>
+                <button data-category="Dessert">Dessert</button>
+            </div>
+        </div>
+
+        <section class="menu-content">
+            <div class="table-header">
+                <h3>Daftar Menu</h3>
+                <button class="add-menu" onclick="addMenu()">
+                    + Tambah Menu
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Gambar</th>
+                            <th>Nama Menu</th>
+                            <th>Kategori</th>
+                            <th>Harga</th>
+                            <th>Edit Menu</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="menuTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="kelola-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #edf0ff;
+    color: #111;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 277px;
+    min-width: 277px;
+    background: #06204d;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 55px;
+}
+
+.logo-icon {
+    width: 50px;
+    height: 45px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.logo h2 {
+    color: white;
+    font-size: 20px;
+}
+
+.logo h2 span {
+    color: #d18a91;
+}
+
+.logo small {
+    color: white;
+    font-size: 11px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px;
+    background: #edf0ff;
+    border-radius: 10px;
+    color: #777;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a.active,
+nav a:hover {
+    background: #bcd2ff;
+}
+
+.nav-icon {
+    font-size: 20px;
+}
+
+.admin {
+    margin-top: auto;
+    padding: 9px;
+    background: #edf0ff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.admin-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #b9d0ff;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 82px 30px;
+}
+
+.content {
+    width: 100%;
+    max-width: 775px;
+    margin: 0 auto;
+}
+
+header {
+    margin-bottom: 13px;
+}
+
+header h1 {
+    font-size: 29px;
+    margin-bottom: 7px;
+}
+
+header p {
+    font-size: 14px;
+    color: #333;
+}
+
+.profile-card,
+.password-card {
+    background: #f4f4f4;
+    border-radius: 20px;
+    padding: 18px 23px 24px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    margin-bottom: 28px;
+}
+
+.avatar {
+    width: 92px;
+    height: 88px;
+    border-radius: 50%;
+    background: #b9d0ff;
+    color: white;
+    font-size: 43px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-info h3 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.profile-info p {
+    font-size: 14px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 0 19px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    height: 36px;
+    border: 1px solid #bdbdbd;
+    border-radius: 5px;
+    padding: 0 12px;
+    font-size: 14px;
+    outline: none;
+    background: transparent;
+}
+
+.form-group input:focus {
+    border-color: #829bda;
+}
+
+.form-group input:disabled {
+    background: #dedada;
+    cursor: not-allowed;
+}
+
+.full {
+    grid-column: span 2;
+}
+
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 23px;
+}
+
+.cancel-btn,
+.save-btn {
+    border: none;
+    border-radius: 9px;
+    padding: 8px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: #dedede;
+    color: #111;
+}
+
+.save-btn {
+    background: #b9d0ff;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background: #ccc;
+}
+
+.save-btn:hover {
+    background: #91b3fa;
+}
+
+.password-card {
+    margin-top: 37px;
+    padding-top: 24px;
+}
+
+.password-card h3 {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.password-button {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+@media (max-width: 750px) {
+    .sidebar {
+        width: 70px;
+        min-width: 70px;
+        padding: 12px 8px;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .logo-text,
+    nav a {
+        font-size: 0;
+    }
+
+    nav a {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .nav-icon {
+        font-size: 20px;
+    }
+
+    .admin {
+        justify-content: center;
+    }
+
+    .admin span {
+        display: none;
+    }
+
+    .main {
+        padding: 35px 15px;
+    }
+}
+
+@media (max-width: 500px) {
+    .main {
+        padding: 25px 12px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .profile-card,
+    .password-card {
+        padding: 18px 12px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        padding: 0 5px;
+        gap: 15px;
+    }
+
+    .full {
+        grid-column: span 1;
+    }
+
+    .avatar {
+        width: 70px;
+        height: 70px;
+        font-size: 34px;
+    }
+
+    .profile-header {
+        gap: 17px;
+    }
+
+    .button-group {
+        flex-wrap: wrap;
+    }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir RestoryKasir</title>
+    <link rel="stylesheet" href="kasir.css">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🍽️</div>
+            <div>
+                <h2><span>Restory</span>Kasir</h2>
+                <small>Sistem Kasir Restoran</small>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a href="dashboard.html">⌂ <span>Dashboard</span></a>
+            <a href="kasir.html" class="active">🛒 <span>Kasir</span></a>
+            <a href="kelola-menu.html">▦ <span>Kelola Menu</span></a>
+            <a href="kelola-laporan.html">▤ <span>Kelola Laporan</span></a>
+            <a href="kelola-profil.html">◎ <span>Kelola Profil</span></a>
+        </nav>
+
+        <div class="admin">
+            <div class="admin-icon">A</div>
+            <span>Admin Kasir</span>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="header">
+            <h1>Kasir Restoran</h1>
+            <p>Input pesanan, pilih menu, proses pembayaran, dan cetak nota.</p>
+        </header>
+
+        <div class="content">
+
+            <section class="menu-section">
+
+                <div class="search">
+                    <span>⌕</span>
+                    <input type="text" id="search" placeholder="Cari menu">
+                </div>
+
+                <div class="categories">
+                    <button class="active" data-category="Semua">Semua</button>
+                    <button data-category="Makanan">Makanan</button>
+                    <button data-category="Minuman">Minuman</button>
+                    <button data-category="Snack">Snack</button>
+                    <button data-category="Dessert">Dessert</button>
+                </div>
+
+                <div class="product-list" id="productList"></div>
+
+            </section>
+
+            <section class="order-section">
+
+                <div class="order-header">
+                    <h2>Pesanan</h2>
+                    <span id="orderNumber">#RS-00124</span>
+                </div>
+
+                <div class="customer">
+                    <label>Nama Pelanggan :</label>
+                    <input type="text" id="customer" placeholder="Masukkan nama pelanggan">
+                </div>
+
+                <div class="cart-list" id="cartList">
+                    <div class="empty">
+                        Belum ada menu.<br>
+                        Pilih menu untuk membuat pesanan.
+                    </div>
+                </div>
+
+                <div class="payment">
+
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">Rp 0</span>
+                    </div>
+
+                    <div class="total-row">
+                        <span>Pajak & layanan (10%)</span>
+                        <span id="tax">Rp 0</span>
+                    </div>
+
+                    <div class="total-row grand-total">
+                        <b>Total</b>
+                        <b id="total">Rp 0</b>
+                    </div>
+
+                    <h4>Metode pembayaran</h4>
+
+                    <div class="payment-method">
+                        <button class="selected" data-method="Tunai">Tunai</button>
+                        <button data-method="QRIS">QRIS</button>
+                        <button data-method="Debit">Debit</button>
+                    </div>
+
+                    <button class="pay-button" id="payButton">
+                        Bayar & selesaikan
+                    </button>
+
+                    <button class="receipt-button" id="receiptButton">
+                        Lihat / Cetak nota
+                    </button>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<script src="kasir.js"></script>
+</body>
+</html>
