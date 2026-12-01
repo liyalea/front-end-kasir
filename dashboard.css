@@ -21,7 +21,6 @@ body {
     background: #06204b;
     min-height: 100vh;
     padding: 20px;
-    position: fixed;
     display: flex;
     flex-direction: column;
 }
