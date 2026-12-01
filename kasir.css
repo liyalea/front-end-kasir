@@ -20,6 +20,7 @@ body {
     min-width: 277px;
     background: #06204d;
     padding: 20px;
+    position: fixed;
     display: flex;
     flex-direction: column;
 }

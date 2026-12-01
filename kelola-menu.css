@@ -19,6 +19,7 @@ body {
     left: 0;
     top: 0;
     padding: 20px;
+    position: fixed;
     display: flex;
     flex-direction: column;
     z-index: 10;
